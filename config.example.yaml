@@ -1,0 +1,25 @@
+listen: "127.0.0.1:8098"
+mysql_dsn: "root:REPLACE_MYSQL_PASSWORD@tcp(127.0.0.1:13306)/hex_workspace?parseTime=true&loc=Local&charset=utf8mb4"
+redis_addr: "127.0.0.1:16379"
+redis_password: ""
+minio_endpoint: "127.0.0.1:19000"
+minio_access_key: "REPLACE_MINIO_USER"
+minio_secret_key: "REPLACE_MINIO_PASSWORD"
+minio_bucket: "hex-workspace"
+minio_tls: false
+rabbitmq_url: "amqp://REPLACE_USER:REPLACE_PASSWORD@127.0.0.1:5672/"
+jwt_secret: "REPLACE_WITH_RANDOM_SECRET"
+access_ttl: "120m"
+refresh_ttl: "720h"
+cookie_secure: false
+max_upload_bytes: 52428800
+qdrant_url: "http://127.0.0.1:6333"
+agent:
+  runtime_mode: "inprocess"
+  chat_endpoint: ""
+  chat_model: ""
+  chat_api_key: ""
+hexgent_runtime_url: "http://127.0.0.1:8000"
+hexgent_integration_token: ""
+hexgent_lifecycle_token: ""
+hexgent_capability_token: ""

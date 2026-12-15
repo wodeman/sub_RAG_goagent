@@ -1,0 +1,5 @@
+* text=auto
+*.pdf binary
+*.docx binary
+*.go text eol=lf
+*.sh text eol=lf

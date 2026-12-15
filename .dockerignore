@@ -1,0 +1,9 @@
+.git
+config.yaml
+config.local.yaml
+**/.env*
+.run-logs
+bin
+frontend
+rag-eval
+docs
