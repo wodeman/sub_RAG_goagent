@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCE_ROOT = Path("/Users/hector/Desktop/Java_Dev/notes")
+DEFAULT_SOURCE_ROOT = Path.home() / "Desktop" / "Java_Dev" / "notes"
 DEFAULT_OUTPUT_ROOT = PROJECT_ROOT / "rag-eval" / "dataset-v2-java-notes-v1-draft"
 DATASET_VERSION = "java-notes-v1-draft"
 

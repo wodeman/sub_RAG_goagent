@@ -16,7 +16,7 @@ Recall@5：前 5 个 Chunk 涵盖的不同相关文档数 / 全部 Gold 文档�
 先正常停止旧进程；新端点需要重编译/重启。后端终端沿用已有 Provider 凭证和地址：
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEX_WORKSPACE_HYBRID_ENABLED=true
 export HEX_WORKSPACE_BM25_MAX_SOURCE_CHARS=12000000
 export HEX_WORKSPACE_RERANK_ENABLED=true
@@ -31,7 +31,7 @@ java -jar hex-workspace-app/target/hex-workspace-app.jar --spring.profiles.activ
 ## 执行（真实查询由用户运行）
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEXWORKSPACE_RAG_EVALUATION_TOKEN='与后端相同的令牌'
 export SCIFACT_CHUNK_OUTPUT="$PWD/rag-eval/runs/scifact-chunk-top5-$(date -u +%Y%m%dT%H%M%SZ)"
 python3 -u rag-eval/scripts/run_scifact_chunk_top5.py \

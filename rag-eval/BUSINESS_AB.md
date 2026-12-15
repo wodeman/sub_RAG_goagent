@@ -28,7 +28,7 @@ Eval 独立按真实 Chunk 顺序标记 `RETURNED`、`PER_DOCUMENT_LIMIT`、`RES
 先正常停止旧实例，再在后端终端执行；复用已经配置的真实 Provider 凭证与 endpoint：
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEX_WORKSPACE_HYBRID_ENABLED=true
 export HEX_WORKSPACE_BM25_MAX_SOURCE_CHARS=12000000
 export HEX_WORKSPACE_RERANK_ENABLED=true
@@ -45,7 +45,7 @@ java -jar hex-workspace-app/target/hex-workspace-app.jar --spring.profiles.activ
 另一个终端：
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEXWORKSPACE_RAG_EVALUATION_TOKEN='与后端相同的令牌'
 export BUSINESS_AB_OUTPUT="$PWD/rag-eval/runs/business-ab-$(date -u +%Y%m%dT%H%M%SZ)"
 python3 -u rag-eval/scripts/run_business_ab.py \

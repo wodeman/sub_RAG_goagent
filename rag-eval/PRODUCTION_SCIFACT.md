@@ -7,7 +7,7 @@
 在启动后端的终端设置（已运行进程不会继承新 export）：
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEX_WORKSPACE_HYBRID_ENABLED=true
 export HEX_WORKSPACE_BM25_MAX_SOURCE_CHARS=12000000
 export HEX_WORKSPACE_BM25_MAX_CHUNKS=20000
@@ -32,7 +32,7 @@ java -jar hex-workspace-app/target/hex-workspace-app.jar --spring.profiles.activ
 另一个终端：
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEXWORKSPACE_RAG_EVALUATION_TOKEN='与服务端相同的内部评测令牌'
 export SCIFACT_OUTPUT="$PWD/rag-eval/runs/scifact-production-hybrid-$(date -u +%Y%m%dT%H%M%SZ)"
 python3 -u rag-eval/scripts/run_scifact_production_hybrid.py \

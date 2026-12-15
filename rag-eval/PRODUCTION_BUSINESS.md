@@ -7,7 +7,7 @@
 真实重测沿用原 143 条查询、34 份资料、Quote Mapping 和 Oracle，不预设会达到离线重放的 83.22%。Evidence Hit 与 P95 均来自本次实际运行；冷快照准备和状态检查不计入查询延迟。鉴权/端点不存在或响应契约异常保存首个错误后停止。
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEXWORKSPACE_RAG_EVALUATION_TOKEN='与后端相同的内部评测令牌'
 export BUSINESS_UNLIMITED_OUTPUT="$PWD/rag-eval/runs/business-unlimited-$(date -u +%Y%m%dT%H%M%SZ)"
 python3 -u rag-eval/scripts/run_business_production_hybrid.py \
@@ -32,7 +32,7 @@ python3 -u rag-eval/scripts/run_business_production_hybrid.py \
 上一轮 SciFact 后端仍在运行且配置未改时可直接复用，无需重启或重新上传。
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEXWORKSPACE_RAG_EVALUATION_TOKEN='与服务端相同的内部评测令牌'
 export BUSINESS_OUTPUT="$PWD/rag-eval/runs/business-production-hybrid-$(date -u +%Y%m%dT%H%M%SZ)"
 python3 -u rag-eval/scripts/run_business_production_hybrid.py \
@@ -46,7 +46,7 @@ python3 -u rag-eval/scripts/run_business_production_hybrid.py \
 需要重新启动后端时，在后端终端设置（沿用真实 Provider 凭证，不打印密钥）：
 
 ```bash
-cd /Users/hector/dev/hex-workspace
+cd "$(git rev-parse --show-toplevel)"
 export HEX_WORKSPACE_HYBRID_ENABLED=true
 export HEX_WORKSPACE_BM25_MAX_SOURCE_CHARS=12000000
 export HEX_WORKSPACE_RERANK_ENABLED=true
