@@ -18,7 +18,9 @@ sub_RAG_goagent 是一个基于 Go 和 Vue 的个人知识库助手。它结合�
 3. 在项目根目录运行 `go run ./cmd/server`。服务默认监听 `127.0.0.1:8098`，健康检查为 `GET /healthz`。
 4. 开发前端时，在 `frontend/` 运行 `npm ci` 和 `npm run dev`。Vite 将 `/api` 请求代理到 Go 服务。
 
-使用 `docs/devops/docker-compose.yml` 时，在同目录的 `.env` 中设置 `MYSQL_ROOT_PASSWORD`、`MINIO_ROOT_USER` 和 `MINIO_ROOT_PASSWORD`。RabbitMQ 需另行提供。运行应用镜像时，将容器可用的配置文件只读挂载到 `/app/config.yaml`。镜像仅包含示例配置。
+首次使用 `docs/devops/docker-compose.yml` 时，将同目录的 `.env.example` 复制为 `.env`，填写 MySQL 和 MinIO 凭据，并保持与服务端配置一致。RabbitMQ 需另行提供。运行应用镜像时，将容器可用的配置文件只读挂载到 `/app/config.yaml`。镜像仅包含示例配置。
+
+请将真实密钥保存在本地 `config.yaml`、`docs/devops/.env` 或部署环境中。提交时只更新不含真实凭据的示例文件。
 
 | 变量 | 用途 |
 | --- | --- |

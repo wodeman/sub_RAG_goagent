@@ -1,3 +1,4 @@
+# Copy to config.yaml for local use. Keep real credentials out of Git.
 listen: "127.0.0.1:8098"
 mysql_dsn: "root:REPLACE_MYSQL_PASSWORD@tcp(127.0.0.1:13306)/hex_workspace?parseTime=true&loc=Local&charset=utf8mb4"
 redis_addr: "127.0.0.1:16379"
@@ -14,6 +15,11 @@ refresh_ttl: "720h"
 cookie_secure: false
 max_upload_bytes: 52428800
 qdrant_url: "http://127.0.0.1:6333"
+qdrant_api_key: ""
+dashscope_api_key: ""
+siliconflow_api_key: ""
+rerank_api_key: ""
+rag_evaluation_token: ""
 agent:
   runtime_mode: "inprocess"
   chat_endpoint: ""
